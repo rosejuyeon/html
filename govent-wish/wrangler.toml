@@ -5,7 +5,7 @@ pages_build_output_dir = "./public"
 [[d1_databases]]
 binding = "DB"
 database_name = "govent-wish"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "60f766fc-3312-4e47-be49-8b77cc293bb5"
 
 [vars]
 RATE_LIMIT_PER_MIN = "30"
