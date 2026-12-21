@@ -12,4 +12,4 @@ RATE_LIMIT_PER_MIN = "30"
 ADMIN_EMAILS = "jj@govent.kr,mk@govent.kr,jy@govent.kr,kt@govent.kr"
 # ACCESS_TEAM_DOMAIN, ACCESS_AUD 는 Access 설정 후 채워요 (비어 있으면 관리자 API는 항상 403)
 ACCESS_TEAM_DOMAIN = "hidden-block-5b60.cloudflareaccess.com"
-ACCESS_AUD = ""
+ACCESS_AUD = "768d0dc69ad490c1067a528073e48f730916d3dc26ba6780de41d46e57221fe1"
