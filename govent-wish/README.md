@@ -22,13 +22,37 @@ Access 정책은 HTTP 메서드를 구분하지 못해요. 그래서 조회 API�
 Access가 지키는 경로는 `/admin*`, `/api/admin/*`이고, 코드에서도 `Cf-Access-Jwt-Assertion`을 다시 검증해요.
 `ACCESS_TEAM_DOMAIN`이나 `ACCESS_AUD`가 비어 있으면 관리자 경로는 **항상 403**이에요.
 
+### 처음 설정 (배포 후 한 번)
+1. https://one.dash.cloudflare.com 접속 → (처음이면) 팀 이름 정하기 (예: `govent`) → **Free** 플랜 선택.
+   결제 수단 등록을 요구할 수 있지만, 50명 이하는 청구되지 않아요.
+2. **Access → Applications → Add an application → Self-hosted**
+   - Application name: `govent-wish admin`, Session duration: `24 hours`
+   - Public hostname 두 줄 추가:
+     - Domain `govent-wish.pages.dev`, Path `admin`
+     - Domain `govent-wish.pages.dev`, Path `api/admin`
+   - Identity providers: **One-time PIN** (기본값)
+3. **Policy**: Name `admins`, Action **Allow**, Include → **Emails** → `jj@govent.kr` → Save
+4. 저장한 앱의 Overview(또는 Basic information)에서 **Application Audience (AUD) Tag**를 복사해요.
+   팀 도메인은 Settings → **Team name and domain**에 있어요(`<팀이름>.cloudflareaccess.com`).
+5. `wrangler.toml`의 `[vars]`를 채우고 다시 배포해요.
+   ```toml
+   ACCESS_TEAM_DOMAIN = "govent.cloudflareaccess.com"
+   ACCESS_AUD = "복사한 AUD 태그"
+   ```
+   ```bash
+   npx wrangler pages deploy --branch=main
+   ```
+   (AUD는 비밀값이 아니에요. 그래도 저장소에 남기기 싫으면 `wrangler.toml`에서 빼고, 대시보드 Settings → Variables에 넣어도 돼요.)
+6. 확인: 시크릿 창에서 `https://govent-wish.pages.dev/admin/` 접속 → 이메일 PIN 로그인 → 목록이 보이면 끝이에요.
+
+미리보기 배포(`<해시>.govent-wish.pages.dev`)는 AUD가 맞지 않아서 코드에서 403이 나요.
+그래도 Pages → Settings → General에서 **Preview deployments에 Access 정책 켜기**를 해 두면 더 안전해요.
+
 ### 관리자 이메일 추가·변경
-1. Cloudflare 대시보드 → **Zero Trust** → Access → Applications → `govent-wish admin` → **Policies**
-2. `admins` 정책 편집 → Include의 **Emails**에 주소 추가·삭제 → Save
-3. 코드에도 허용 목록(`ADMIN_EMAILS`)이 있어서 이중으로 확인해요. 둘 다 바꿔 주세요.
-   Workers & Pages → `govent-wish` → Settings → Variables and Secrets → `ADMIN_EMAILS`를
-   쉼표로 구분해 수정 → 재배포. 값을 비우면 Access 정책만 따라요.
-   (`wrangler.toml`의 `[vars]`도 같은 값으로 맞춰 두면 다음 배포 때 덮어써지지 않아요.)
+1. Zero Trust → Access → Applications → `govent-wish admin` → **Policies** → `admins` 편집 →
+   Include의 **Emails**에 주소 추가·삭제 → Save
+2. 코드 쪽 허용 목록도 같이 바꿔요. `wrangler.toml`의 `ADMIN_EMAILS = "a@govent.kr,b@govent.kr"`를 수정하고
+   `npx wrangler pages deploy --branch=main` 하세요. 값을 비우면 Access 정책만 따라요.
 
 로그인 방식: 허용된 이메일로 One-time PIN이 가요.
 
@@ -48,6 +72,9 @@ Access가 지키는 경로는 `/admin*`, `/api/admin/*`이고, 코드에서도 `
 ```bash
 npx wrangler d1 execute govent-wish --remote --command "DELETE FROM responses WHERE id = 123"
 ```
+
+## QR 코드
+`qr/govent-wish-qr.png` → `https://govent-wish.pages.dev/` (프로젝트 이름을 바꾸면 다시 만들어야 해요)
 
 ## 배포
 ```bash
