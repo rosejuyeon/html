@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>모인 응답 · 고벤트에게 바라는 점</title>
+<link rel="stylesheet" href="/fonts/pretendard.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F4F8,#16141F);--card:light-dark(#FFFFFF,#211D2E);--ink:light-dark(#17142B,#EEEBF7);--body:light-dark(#4B4860,#B9B3D6);--line:light-dark(#DDD8EA,#3A3548);--vio:light-dark(#5A3FD0,#A58EF5);--lav:light-dark(#ECE8FB,#2C2550);--band:#5A3FD0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+header{background:var(--band);color:#fff}
+header .in{max-width:760px;margin:0 auto;padding:32px 16px 28px}
+header .logo{font-weight:800;font-size:18px;opacity:.9;margin:0 0 18px}
+h1{font-size:32px;line-height:1.15;margin:0;letter-spacing:-.02em}
+#admin{max-width:760px;margin:0 auto;padding:24px 16px 80px}
+#admin h2{font-size:24px;margin:0 0 4px}
+.meta{color:var(--body);font-size:14px;margin:0 0 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.meta b{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:700;border-radius:14px;cursor:pointer;min-height:36px;padding:0 14px;font-size:14px;background:transparent;color:var(--vio);border:1.5px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.grp{background:var(--card);border-radius:18px;padding:20px 22px;margin:0 0 14px}
+.grp ul{margin:0;padding:0;list-style:none}
+.grp li{margin:0;padding:12px 0;border-top:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.grp li:first-child{border-top:0;padding-top:0}
+.grp li:last-child{padding-bottom:0}
+.grp time{display:block;font-size:12px;color:var(--body);margin:0 0 2px;white-space:normal}
+.grp .none{color:var(--body);font-size:14px;margin:0}
+#status{font-size:15px;color:var(--body);margin:0 0 14px}
+#status.err{color:light-dark(#B42318,#FF9C8F)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<p class="logo">govent · 2026 연말 미팅</p>
+<h1>고벤트에게 바라는 점 · 관리자</h1>
+</div></header>
+<section id="admin" aria-labelledby="ah">
+<h2 id="ah">모인 응답</h2>
+<p class="meta"><span><b id="count">0</b>개 · 최신순 · 이 페이지는 관리자에게만 보여요</span>
+<button type="button" id="copy" disabled>전체 복사</button>
+<button type="button" id="csv" disabled>CSV 다운로드</button>
+<button type="button" id="reload">새로고침</button></p>
+<p id="status" aria-live="polite">불러오는 중…</p>
+<div class="grp" id="groups" hidden><ul id="list"></ul><p class="none" id="none" hidden>아직 없어요</p></div>
+</section>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>

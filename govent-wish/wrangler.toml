@@ -1,0 +1,15 @@
+name = "govent-wish"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "govent-wish"
+database_id = "REPLACE_WITH_D1_ID"
+
+[vars]
+RATE_LIMIT_PER_MIN = "30"
+ADMIN_EMAILS = "jj@govent.kr"
+# ACCESS_TEAM_DOMAIN, ACCESS_AUD 는 Access 설정 후 채워요 (비어 있으면 관리자 API는 항상 403)
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""

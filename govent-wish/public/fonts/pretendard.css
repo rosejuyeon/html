@@ -1,0 +1,4 @@
+/* Pretendard (c) 2021 Kil Hyung-jin, SIL Open Font License 1.1 — see OFL-Pretendard.txt. Self-hosted subset (no third-party requests). */
+@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:local('Pretendard Regular'),url(./Pretendard-Regular.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:700;font-display:swap;src:local('Pretendard Bold'),url(./Pretendard-Bold.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:800;font-display:swap;src:local('Pretendard ExtraBold'),url(./Pretendard-ExtraBold.subset.woff2) format('woff2')}

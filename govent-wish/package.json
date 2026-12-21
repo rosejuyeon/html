@@ -1,0 +1,13 @@
+{
+  "name": "govent-wish",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "db:init:local": "wrangler d1 execute govent-wish --local --file=schema.sql",
+    "db:init": "wrangler d1 execute govent-wish --remote --file=schema.sql",
+    "deploy": "wrangler pages deploy --branch=main",
+    "export": "wrangler d1 export govent-wish --remote --no-schema --table=responses --output=backup-$(date +%Y%m%d).sql"
+  },
+  "devDependencies": { "wrangler": "^4" }
+}
