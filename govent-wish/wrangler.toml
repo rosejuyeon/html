@@ -9,6 +9,7 @@ database_id = "60f766fc-3312-4e47-be49-8b77cc293bb5"
 
 [vars]
 RATE_LIMIT_PER_MIN = "30"
+CLOSES_AT = "2026-12-24T17:00:00+09:00"
 ADMIN_EMAILS = "jj@govent.kr,mk@govent.kr,jy@govent.kr,kt@govent.kr"
 # ACCESS_TEAM_DOMAIN, ACCESS_AUD 는 Access 설정 후 채워요 (비어 있으면 관리자 API는 항상 403)
 ACCESS_TEAM_DOMAIN = "hidden-block-5b60.cloudflareaccess.com"

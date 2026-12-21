@@ -1,6 +1,7 @@
 // POST /api/responses — 공개. 응답 내용(text)과 제출 날짜(일 단위, KST)만 저장해요.
 // IP·User-Agent·쿠키 등 요청자 정보는 읽지도, 저장하지도, 로그로 남기지도 않아요.
 import { json } from '../../lib/access.js';
+import { isClosed } from '../../lib/deadline.js';
 
 const MAX_LEN = 3000;
 const MAX_BODY = 32 * 1024;
@@ -10,6 +11,8 @@ const DEFAULT_LIMIT_PER_MIN = 30;
 const kstDate = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
 export async function onRequestPost({ request, env }) {
+  if (isClosed(env)) return json({ error: 'closed' }, 410);
+
   const ct = request.headers.get('Content-Type') || '';
   if (!ct.toLowerCase().startsWith('application/json')) return json({ error: 'bad_request' }, 415);
 

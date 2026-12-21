@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="loading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,6 +41,11 @@ button.ghost{background:transparent;color:var(--vio);border:1.5px solid var(--li
 .done{display:none;text-align:center;padding:32px 8px}
 .done h2{font-size:28px;margin:0 0 8px}
 .done p{color:var(--body);margin:0 0 20px}
+.closed{display:none;background:var(--card);border-radius:20px;padding:44px 24px;margin-top:-56px;position:relative;box-shadow:0 8px 30px rgba(23,20,43,.08);text-align:center}
+.closed h2{font-size:28px;margin:0 0 8px}
+.closed p{color:var(--body);margin:0}
+html.is-closed #f{display:none}html.is-closed .closed{display:block}
+html.loading #f{visibility:hidden}
 </style>
 </head>
 <body>
@@ -53,6 +58,7 @@ button.ghost{background:transparent;color:var(--vio);border:1.5px solid var(--li
 </div></header>
 
 <main>
+<section class="closed" id="closed" aria-live="polite"><h2>응답이 마감되었어요</h2><p>12월 24일(목) 오후 5시에 마감했어요.<br>참여해 주셔서 고마워요.</p></section>
 <form id="f" novalidate>
 <div class="q"><label for="wish">고벤트에게 바라는 점을 자유롭게 적어 주세요</label><span class="hint">개선되면 좋겠는 점, 해 보고 싶은 제안, 「월간 체크인」에 다뤘으면 하는 소식, 무엇이든 괜찮아요.</span>
 <textarea id="wish" name="wish" maxlength="3000" autocomplete="off"></textarea></div>
