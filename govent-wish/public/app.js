@@ -27,6 +27,7 @@
         cache: 'no-store',
       });
       if (!r.ok) throw new Error(String(r.status));
+      alert('보냈어요. 소중한 의견 고마워요!');
       $('f').reset(); $('f').style.display = 'none'; $('done').style.display = 'block'; status('');
       loadCount();
     } catch (err) {
